@@ -1,14 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-            fx:controller="$CONTROLLER_NAME$"
-            prefHeight="400.0" prefWidth="600.0" >
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controller.ConfigController"
+      spacing="15.0" alignment="CENTER_LEFT" prefWidth="420" prefHeight="360">
 
-</AnchorPane>
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="Configurações Gerais" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <Separator/>
+
+    <GridPane hgap="15" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="45"/>
+            <ColumnConstraints percentWidth="55"/>
+        </columnConstraints>
+
+        <!-- Cor padrão dos Post-its -->
+        <Label text="Cor padrão dos Post-its:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ColorPicker fx:id="cpPostIt" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <!-- Cor padrão das Classificações -->
+        <Label text="Cor padrão das Classificações:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ColorPicker fx:id="cpClass" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <!-- Cor de fundo do Board -->
+        <Label text="Cor de fundo do Board:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <ColorPicker fx:id="cpBackground" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <!-- Tamanho Padrão de Letras -->
+        <Label text="Tamanho padrão da fonte:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Spinner fx:id="spFontSize" editable="true" maxWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <!-- Limite máximo de Post-its -->
+        <Label text="Máximo de Post-its:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Spinner fx:id="spMax" editable="true" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <!-- Auto-delete -->
+        <Label text="Excluir post-its após (meses):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <Spinner fx:id="spMonths" editable="true" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT" VBox.vgrow="ALWAYS">
+        <Button text="Cancelar" onAction="#handleCancel" prefWidth="100"/>
+        <Button text="Salvar" onAction="#handleSave"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white;"
+                prefWidth="100"/>
+    </HBox>
+</VBox>

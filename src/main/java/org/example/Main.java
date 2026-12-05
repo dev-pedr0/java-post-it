@@ -1,17 +1,35 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Scene;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import org.example.util.IconUtil;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+import java.net.URL;
+
+public class Main extends Application {
+    @Override
+    public void start(Stage stage) throws Exception {
+        URL url = getClass().getResource("/org/example/view/main_view.fxml");
+        System.out.println("URL do FXML: " + url);
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/org/example/view/main_view.fxml"));
+        Scene scene = new Scene(loader.load());
+        Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+        stage.setWidth(Math.min(1400, screenBounds.getWidth() * 0.95));
+        stage.setHeight(Math.min(900, screenBounds.getHeight() * 0.95));
+        stage.setMinWidth(900);
+        stage.setMinHeight(600);
+        stage.setTitle("Gerenciador de Atividades");
+        stage.setMaximized(false);
+        IconUtil.applyIcon(stage);
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
     }
 }
