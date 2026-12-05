@@ -1,0 +1,36 @@
+Instruções de Abertura:
+
+1. Após extrair a pasta "Post It" verifique se dentro dela existem os arquivos: "jre21" e "PostIt.exe" (ou apenas "PostIt"). Caso não existam arquivos com esses nomes, informe.
+
+2. Clique duas vezes no arquivo "PostIt.exe" (ou apenas "PostIt") e o programa deve abrir. Caso não abra, informe.
+
+***************************************************************************************
+
+Instruções de Uso:
+
+1. Clique no botão ao lado de "Fundo de Ambiente" para mudar a cor de fundo da tela.
+
+2. Clique em Configurações para definir os padrões do programa:
+- Cor padrão dos post-its ao serem criados
+- Cor padrão das classificações ao serem criadas
+- Cor de fundo da tela
+- Quantidade máxima de post-its (contabilizando todos eles em todas as classificações)
+- Quantidade de meses que um post-it deve existir até ser excluído automáticamente. Caso não queira exclusão automática indique o valor "60"
+
+3. Classificações:
+- Clique no botão "Nova Classificação" no canto inferior esquerdo para gerar uma nova classificação
+- Clique duas vezes no nome da classificação para mudar seu nome
+- Clique e segure a classificação para mudar sua posição
+- Clique no quadrado ao lado do "X" para mudar a cor da classificação
+- Clique no "X" para excluir a classificação (isso excluirá os post-its nela também)
+- A classifiação "Concluídos" não pode ser deletada, não pode ter seu nome mudado e não pode mudar de posição (ela ficará sempre por ultimo). Ela pode, apenas, ter sua cor modificada
+
+4. Post-its:
+- Clique uma vez em uma classioficação para selecionar ela
+- Clique duas vezes na tela direita para criar um post-it
+- Clique uma vez na região cinza do post-it para editar o texto
+- Clique e segure na borda do post-it para mover ele
+- Clique com o botão direito na borda do post-it para configurar o post-it (cor de fundo, cor de letra, tamanho de letra, mover para outra classificação, excluir)
+- Clique no botão "Concluir" para concluir o post-it. Ele irá para a classificação "Concluídos". Um post-it concluído não pode ser editado
+- Clique no botão "Reativar" de um post-it concluído para ativa-lo novamente e permitir sua edição
+- Clique e segure no triangulo escuro no canto inferior direito do botão "Concluir/Reativar" para ajustar o tamanho do post-it
