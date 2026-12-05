@@ -40,8 +40,8 @@
         <Label text="Máximo de Post-its:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
         <Spinner fx:id="spMax" editable="true" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-        <!-- Auto-delete -->
-        <Label text="Excluir post-its após (meses):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <!-- Auto-delete (apenas post-its da classificação "Concluídos") -->
+        <Label text="Excluir 'Concluídos' após (meses):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
         <Spinner fx:id="spMonths" editable="true" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
     </GridPane>
 

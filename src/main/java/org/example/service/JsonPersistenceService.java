@@ -13,6 +13,13 @@ import java.util.stream.Collectors;
 public class JsonPersistenceService implements StorageService {
 
     private static final String FILE_PATH = "data.json";
+
+    /**
+     * Nome da classificação gerada automaticamente pelo programa que é o único
+     * alvo da exclusão automática por tempo.
+     */
+    private static final String CONCLUIDOS_NAME = "Concluídos";
+
     private final ObjectMapper mapper;
 
     public JsonPersistenceService() {
@@ -40,17 +47,23 @@ public class JsonPersistenceService implements StorageService {
 
     /**
      * Aplica regras de negócio como a exclusão automática por tempo.
+     * <p>
+     * A exclusão por tempo se aplica apenas à classificação "Concluídos", que é
+     * gerada automaticamente pelo programa. Post-its nas demais classificações
+     * são sempre preservados, independentemente da data de criação.
      */
     private void applyBusinessRules(Board board) {
         if (board.getAutoDeleteMonths() <= 0) return;
 
         LocalDateTime cutoffDate = LocalDateTime.now().minusMonths(board.getAutoDeleteMonths());
 
-        board.getClassifications().forEach(classification -> {
-            var filteredList = classification.getPostIts().stream()
-                    .filter(p -> p.getCreatedAt().isAfter(cutoffDate))
-                    .collect(Collectors.toList());
-            classification.setPostIts(filteredList);
-        });
+        board.getClassifications().stream()
+                .filter(classification -> CONCLUIDOS_NAME.equals(classification.getName()))
+                .forEach(classification -> {
+                    var filteredList = classification.getPostIts().stream()
+                            .filter(p -> p.getCreatedAt() != null && p.getCreatedAt().isAfter(cutoffDate))
+                            .collect(Collectors.toList());
+                    classification.setPostIts(filteredList);
+                });
     }
 }
